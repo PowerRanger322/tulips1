@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Prashi!</title>
+    <!-- Tailwind CSS for responsive layout & glassmorphic UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Romantic Google Fonts with graceful fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #101528;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        /* Fullscreen Interactive Tulip Meadow Canvas */
+        #tulipCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 0;
+            cursor: pointer;
+        }
+
+        /* Typography */
+        .font-script {
+            font-family: 'Great Vibes', 'Playfair Display', Georgia, serif;
+        }
+        .font-serif-elegant {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Radiant warm glow for Prashi's name */
+        .prashi-glow {
+            text-shadow:
+                0 0 18px rgba(255, 198, 215, 0.55),
+                0 0 42px rgba(255, 158, 185, 0.35),
+                0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Bottom Glassmorphic Toolbar */
+        .glass-pill {
+            background: rgba(14, 18, 34, 0.62);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.48);
+        }
+
+        /* Glowing Birthday Wish Button */
+        .wish-btn {
+            background: linear-gradient(135deg, rgba(244, 143, 177, 0.85), rgba(255, 179, 138, 0.85));
+            box-shadow: 0 4px 20px rgba(244, 143, 177, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .wish-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 26px rgba(244, 143, 177, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+        .wish-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Theme switcher dots */
+        .theme-btn {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .theme-btn:hover {
+            transform: scale(1.18);
+        }
+        .theme-btn.active {
+            transform: scale(1.22);
+            box-shadow: 0 0 0 2px rgba(14, 18, 34, 0.92), 0 0 0 4px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Parchment / Glass Letter Modal */
+        .letter-backdrop {
+            background: rgba(8, 10, 22, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .letter-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .letter-paper {
+            background: linear-gradient(160deg, rgba(255, 251, 246, 0.96), rgba(253, 242, 246, 0.94));
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+            transform: translateY(18px) scale(0.96);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .letter-backdrop.open .letter-paper {
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="relative w-full h-full">
+
+    <!-- Fullscreen Interactive Tulip Meadow Canvas -->
+    <canvas id="tulipCanvas"></canvas>
+
+    <!-- Main Centerpiece Hero Overlay -->
+    <main class="pointer-events-none fixed inset-x-0 top-0 z-10 flex flex-col items-center pt-10 sm:pt-14 px-4">
+
+        <!-- Elegant Birthday Header -->
+        <header class="text-center mb-5 sm:mb-7">
+            <p class="font-script text-3xl sm:text-5xl text-rose-100/95 tracking-wide drop-shadow">
+                Happy Birthday,
+            </p>
+            <h1 class="font-serif-elegant text-5xl sm:text-7xl font-bold text-white prashi-glow -mt-1 sm:-mt-2 tracking-wide">
+                Prashi
+            </h1>
+            <p class="mt-2.5 text-xs sm:text-sm tracking-[0.22em] uppercase text-rose-100/80 font-medium">
+                26 Days to go for Prashi Birthday, asli wale tulips mehnge h  kaafi✨
+            </p>
+        </header>
+
+        <!-- Glowing Frosted-Glass Birthday Wish Button -->
+        <div class="pointer-events-auto">
+            <button id="openLetterBtn"
+                class="wish-btn px-6 sm:px-7 py-2.5 sm:py-3 rounded-full text-slate-900 font-semibold text-sm sm:text-base flex items-center gap-2 cursor-pointer focus:outline-none">
+                <span>💌</span>
+                <span>Yaha pe click krne pe birthday wish khulega</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Sleek Bottom Glassmorphic Control Pill -->
+    <div class="fixed bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 w-max max-w-[96vw]">
+        <div class="glass-pill rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5 flex items-center gap-2 sm:gap-3.5 text-slate-200 overflow-x-auto">
+
+            <!-- 4 Floral Color Themes -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0" role="group" aria-label="Tulip themes">
+                <button data-theme="pastel" title="Spring Pastel"
+                    class="theme-btn active w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-tr from-pink-400 via-rose-200 to-amber-100 cursor-pointer focus:outline-none"></button>
+                <button data-theme="dutch" title="Dutch Sunset"
+                    class="theme-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-tr from-rose-600 via-orange-400 to-amber-300 cursor-pointer focus:outline-none"></button>
+                <button data-theme="violet" title="Twilight Violet"
+                    class="theme-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-tr from-fuchsia-600 via-purple-400 to-indigo-200 cursor-pointer focus:outline-none"></button>
+                <button data-theme="dawn" title="Golden Dawn"
+                    class="theme-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-tr from-amber-400 via-yellow-200 to-rose-200 cursor-pointer focus:outline-none"></button>
+            </div>
+
+            <div class="h-4 w-px bg-white/15 shrink-0"></div>
+
+            <!-- + Plant Tulip -->
+            <button id="plantBtn" title="Grow a new tulip in Prashi's meadow"
+                class="flex items-center gap-1 text-xs sm:text-sm font-medium text-emerald-200 hover:text-white bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/30 px-2.5 sm:px-3 py-1 rounded-full transition active:scale-95 cursor-pointer shrink-0 focus:outline-none">
+                <span>🌷</span>
+                <span>+ Plant Tulip</span>
+            </button>
+
+            <!-- Music Box Toggle (Web Audio API) -->
+            <button id="musicBtn" title="Play Happy Birthday music box"
+                class="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-rose-100 hover:text-white px-2.5 py-1 rounded-full hover:bg-white/10 transition cursor-pointer shrink-0 focus:outline-none">
+                <span id="musicIcon">🎵</span>
+                <span id="musicLabel">Music Box</span>
+            </button>
+
+            <!-- Celebrate Button -->
+            <button id="celebrateBtn" title="Launch a celebratory petal & sparkle shower"
+                class="flex items-center gap-1 text-xs sm:text-sm font-semibold text-amber-100 hover:text-white bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/35 px-2.5 sm:px-3 py-1 rounded-full transition active:scale-95 cursor-pointer shrink-0 focus:outline-none">
+                <span>✨</span>
+                <span>Celebrate</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Birthday Letter Modal -->
+    <div id="letterModal" class="letter-backdrop fixed inset-0 z-40 flex items-center justify-center p-4">
+        <div class="letter-paper relative w-full max-w-md rounded-2xl p-6 sm:p-8 text-slate-800">
+            <!-- Close Button -->
+            <button id="closeLetterBtn" aria-label="Close letter"
+                class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-rose-900/10 hover:bg-rose-900/20 text-rose-900 flex items-center justify-center transition cursor-pointer">
+                ✕
+            </button>
+
+            <!-- Decorative Tulip Wax Seal -->
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 shadow-md flex items-center justify-center text-xl mb-3 border-2 border-rose-200/80">
+                🌷
+            </div>
+
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl font-semibold text-rose-900 mb-3">
+                Dearest Prashi,
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Bahot jyada achhi h tu bilkul best best pranshi gussa kam kr thoda aur na thoda dhyaan rakha kr khud ka.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+                Aur saath me itns stress mat liya kr re, life h hote rhti h nayi cheeze, you'll do wonders aur phir there are lots of people who loves you a lot.
+            </p>
+            <p class="font-serif-elegant italic text-base sm:text-lg text-rose-800 text-right">
+                aapko bahot saari shubhkamnaye 26 din phle se aapki janamdin ki ✨
+            </p>
+
+            <div class="mt-6 flex justify-end pt-3 border-t border-rose-200/70">
+                <button id="closeLetterBtnBottom"
+                    class="px-5 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+                    Happiest Birthday
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Happy Birthday, Prashi! — Interactive Tulip Meadow Birthday Gift Page
+         */
+
+        // =========================================================================
+        // 1. CURATED FLORAL THEMES
+        // =========================================================================
+        const THEMES = {
+            pastel: {
+                name: 'Spring Pastel',
+                skyTop: '#101528',
+                skyMid: '#262442',
+                skyBot: '#4c3452',
+                horizonGlow: 'rgba(255, 190, 212, 0.18)',
+                hillBack: '#152421',
+                hillFront: '#0c1816',
+                stemDark: '#1e4733',
+                stemLight: '#43855d',
+                leafDark: '#193d2b',
+                leafLight: '#3a7a53',
+                particleColor: 'rgba(255, 228, 238, ',
+                variants: [
+                    { base: '#9e3b5c', mid: '#f48fb1', tip: '#ffe4ec', sheen: 'rgba(255, 255, 255, 0.28)' },
+                    { base: '#a84e3b', mid: '#ff9e80', tip: '#ffe8d6', sheen: 'rgba(255, 248, 240, 0.28)' },
+                    { base: '#a68d74', mid: '#f3e1cc', tip: '#ffffff', sheen: 'rgba(255, 255, 255, 0.35)' },
+                    { base: '#8c2d52', mid: '#e86f99', tip: '#ffd1e3', sheen: 'rgba(255, 240, 248, 0.25)' }
+                ]
+            },
+            dutch: {
+                name: 'Dutch Sunset',
+                skyTop: '#0b0c1c',
+                skyMid: '#261634',
+                skyBot: '#542638',
+                horizonGlow: 'rgba(255, 138, 92, 0.18)',
+                hillBack: '#121d1c',
+                hillFront: '#0a1412',
+                stemDark: '#163b28',
+                stemLight: '#2f6f46',
+                leafDark: '#133524',
+                leafLight: '#2c6b43',
+                particleColor: 'rgba(255, 215, 140, ',
+                variants: [
+                    { base: '#6e0d25', mid: '#d62839', tip: '#ff758f', sheen: 'rgba(255, 210, 220, 0.24)' },
+                    { base: '#8c2d09', mid: '#f26419', tip: '#ffba49', sheen: 'rgba(255, 240, 190, 0.25)' },
+                    { base: '#9e4700', mid: '#f6ae2d', tip: '#fff099', sheen: 'rgba(255, 255, 225, 0.28)' },
+                    { base: '#8a1c3b', mid: '#ef476f', tip: '#ffb38a', sheen: 'rgba(255, 225, 210, 0.24)' }
+                ]
+            },
+            violet: {
+                name: 'Twilight Violet',
+                skyTop: '#070917',
+                skyMid: '#181333',
+                skyBot: '#341e4d',
+                horizonGlow: 'rgba(185, 130, 255, 0.18)',
+                hillBack: '#111624',
+                hillFront: '#080c17',
+                stemDark: '#13332e',
+                stemLight: '#286357',
+                leafDark: '#102b27',
+                leafLight: '#23594e',
+                particleColor: 'rgba(216, 180, 254, ',
+                variants: [
+                    { base: '#590d5e', mid: '#c026d3', tip: '#f5a3ff', sheen: 'rgba(255, 225, 255, 0.25)' },
+                    { base: '#432874', mid: '#9d75f0', tip: '#e9d8fd', sheen: 'rgba(245, 240, 255, 0.28)' },
+                    { base: '#6e658a', mid: '#d8d4eb', tip: '#ffffff', sheen: 'rgba(255, 255, 255, 0.35)' },
+                    { base: '#4a124f', mid: '#9e2a8c', tip: '#f0abfc', sheen: 'rgba(255, 220, 255, 0.24)' }
+                ]
+            },
+            dawn: {
+                name: 'Golden Dawn',
+                skyTop: '#0d1326',
+                skyMid: '#262745',
+                skyBot: '#593b47',
+                horizonGlow: 'rgba(255, 205, 120, 0.2)',
+                hillBack: '#16241b',
+                hillFront: '#0b140f',
+                stemDark: '#1a4224',
+                stemLight: '#3c7d41',
+                leafDark: '#16381e',
+                leafLight: '#337037',
+                particleColor: 'rgba(255, 238, 160, ',
+                variants: [
+                    { base: '#a66300', mid: '#f5b700', tip: '#fff3a1', sheen: 'rgba(255, 255, 230, 0.3)' },
+                    { base: '#9e2a2b', mid: '#f27059', tip: '#ffc4b8', sheen: 'rgba(255, 235, 230, 0.25)' },
+                    { base: '#a84b14', mid: '#ff9248', tip: '#ffe0b5', sheen: 'rgba(255, 245, 225, 0.28)' },
+                    { base: '#997a26', mid: '#f7dc6f', tip: '#fffbe0', sheen: 'rgba(255, 255, 245, 0.32)' }
+                ]
+            }
+        };
+
+        let currentThemeKey = 'pastel';
+        let currentTheme = THEMES[currentThemeKey];
+
+        // =========================================================================
+        // 2. CANVAS TULIP MEADOW ENGINE
+        // =========================================================================
+        const canvas = document.getElementById('tulipCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = 0, height = 0, dpr = 1, time = 0;
+        let tulips = [], stars = [], fireflies = [], floatingPetals = [], sparkles = [], grassBlades = [];
+        let lastPointerX = null, lastPointerTime = 0;
+
+        function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            initStars();
+            initGrass();
+            if (fireflies.length === 0) initFireflies();
+            if (tulips.length === 0) initTulipMeadow();
+        }
+
+        function createTulip(xRatio, depth, startGrown = true) {
+            const d = Math.max(0.25, Math.min(1.0, depth));
+            return {
+                xRatio,
+                depth: d,
+                heightFactor: 0.26 + d * 0.20 + (Math.random() - 0.5) * 0.06,
+                scale: 0.58 + d * 0.50 + (Math.random() - 0.5) * 0.08,
+                colorIndex: Math.floor(Math.random() * 4),
+                phase: Math.random() * Math.PI * 2,
+                stiffness: 0.024 + Math.random() * 0.012,
+                damping: 0.90 + Math.random() * 0.035,
+                sway: 0,
+                velocity: 0,
+                breezeForce: 0,
+                leafCount: Math.random() > 0.35 ? 3 : 2,
+                leafSeed: Math.random() * 10,
+                leanBias: (Math.random() - 0.5) * 14,
+                growProgress: startGrown ? 1 : 0.01,
+                growSpeed: 0.018 + Math.random() * 0.008
+            };
+        }
+
+        function initTulipMeadow() {
+            tulips = [];
+            const count = 16;
+            for (let i = 0; i < count; i++) {
+                const baseRatio = 0.05 + (i / (count - 1)) * 0.90;
+                const xRatio = Math.max(0.04, Math.min(0.96, baseRatio + (Math.random() - 0.5) * 0.05));
+                const depth = (i % 3 === 0) ? 0.30 + Math.random() * 0.25
+                            : (i % 3 === 1) ? 0.55 + Math.random() * 0.22
+                            : 0.78 + Math.random() * 0.22;
+                tulips.push(createTulip(xRatio, depth, true));
+            }
+            tulips.sort((a, b) => a.depth - b.depth);
+        }
+
+        function plantNewTulip() {
+            const xRatio = 0.08 + Math.random() * 0.84;
+            const depth = 0.35 + Math.random() * 0.65;
+            tulips.push(createTulip(xRatio, depth, false));
+            tulips.sort((a, b) => a.depth - b.depth);
+            if (tulips.length > 32) tulips.shift();
+            spawnPetalBurst(xRatio * width, getMeadowY(xRatio * width) - 20, 6);
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.floor((width * height) / 14000);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height * 0.68,
+                    radius: Math.random() * 1.3 + 0.3,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.02 + 0.008
+                });
+            }
+        }
+
+        function initGrass() {
+            grassBlades = [];
+            const count = Math.min(95, Math.max(45, Math.floor(width / 15)));
+            for (let i = 0; i < count; i++) {
+                grassBlades.push({
+                    xRatio: Math.random(),
+                    height: 16 + Math.random() * 32,
+                    lean: (Math.random() - 0.5) * 14,
+                    phase: Math.random() * Math.PI * 2,
+                    width: 1.4 + Math.random() * 2
+                });
+            }
+        }
+
+        function initFireflies() {
+            fireflies = [];
+            const count = Math.min(46, Math.max(22, Math.floor(width / 28)));
+            for (let i = 0; i < count; i++) {
+                fireflies.push(createFirefly(true));
+            }
+        }
+
+        function createFirefly(randomY = false) {
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height * 0.92 : height + 15,
+                radius: Math.random() * 2.2 + 1.0,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -(Math.random() * 0.4 + 0.12),
+                phase: Math.random() * Math.PI * 2,
+                glowSpeed: Math.random() * 0.04 + 0.015,
+                driftAmp: Math.random() * 0.4 + 0.15
+            };
+        }
+
+        function spawnPetalBurst(x, y, count = 12) {
+            const variants = currentTheme.variants;
+            for (let i = 0; i < count; i++) {
+                const v = variants[Math.floor(Math.random() * variants.length)];
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+                const speed = Math.random() * 3.0 + 1.0;
+                floatingPetals.push({
+                    x: x + (Math.random() - 0.5) * 14,
+                    y: y + (Math.random() - 0.5) * 14,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.2,
+                    size: Math.random() * 6 + 6.5,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.08,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    colorBase: v.mid,
+                    colorTip: v.tip,
+                    life: 1
+                });
+            }
+        }
+
+        function launchCelebrationShower() {
+            // Shower of golden sparkles & drifting tulip petals across the sky
+            for (let i = 0; i < 40; i++) {
+                const v = currentTheme.variants[Math.floor(Math.random() * currentTheme.variants.length)];
+                floatingPetals.push({
+                    x: Math.random() * width,
+                    y: -20 - Math.random() * 140,
+                    vx: (Math.random() - 0.5) * 2.2,
+                    vy: Math.random() * 1.8 + 1.1,
+                    size: Math.random() * 6 + 7,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.08,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    colorBase: v.mid,
+                    colorTip: v.tip,
+                    life: 1.3
+                });
+            }
+            for (let i = 0; i < 55; i++) {
+                sparkles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height * 0.65,
+                    vx: (Math.random() - 0.5) * 2.6,
+                    vy: (Math.random() - 0.5) * 2.6 - 0.8,
+                    size: Math.random() * 3 + 1.5,
+                    life: 1,
+                    decay: 0.01 + Math.random() * 0.012
+                });
+            }
+            triggerWindRipple(width * 0.5);
+        }
+
+        function triggerWindRipple(clickX) {
+            for (let i = 0; i < tulips.length; i++) {
+                const t = tulips[i];
+                const dx = t.xRatio * width - clickX;
+                const dist = Math.abs(dx);
+                if (dist < 320) {
+                    const strength = (1 - dist / 320) * 36;
+                    t.breezeForce += (dx >= 0 ? 1 : -1) * strength;
+                }
+            }
+        }
+
+        function getMeadowY(x) {
+            const normX = x / Math.max(1, width);
+            return height * 0.93 + Math.sin(normX * Math.PI * 1.6 + 0.4) * 16 + Math.cos(normX * Math.PI * 3.1) * 6;
+        }
+
+        function drawSky() {
+            const grad = ctx.createLinearGradient(0, 0, 0, height);
+            grad.addColorStop(0, currentTheme.skyTop);
+            grad.addColorStop(0.55, currentTheme.skyMid);
+            grad.addColorStop(1, currentTheme.skyBot);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            const glow = ctx.createRadialGradient(width * 0.5, height * 0.78, 10, width * 0.5, height * 0.78, Math.max(width, height) * 0.6);
+            glow.addColorStop(0, currentTheme.horizonGlow);
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, width, height);
+
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                const twinkle = 0.3 + 0.7 * Math.sin(time * s.speed * 60 + s.phase);
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${twinkle * 0.68})`;
+                ctx.fill();
+            }
+        }
+
+        function drawBackHill() {
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+            for (let x = 0; x <= width + 20; x += 20) {
+                ctx.lineTo(x, height * 0.88 + Math.sin((x / width) * Math.PI * 1.4 - 0.5) * 18);
+            }
+            ctx.lineTo(width, height);
+            ctx.closePath();
+            ctx.fillStyle = currentTheme.hillBack;
+            ctx.fill();
+        }
+
+        function drawFrontMeadow() {
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+            for (let x = 0; x <= width + 20; x += 20) {
+                ctx.lineTo(x, getMeadowY(x));
+            }
+            ctx.lineTo(width, height);
+            ctx.closePath();
+            ctx.fillStyle = currentTheme.hillFront;
+            ctx.fill();
+
+            ctx.strokeStyle = currentTheme.hillFront;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < grassBlades.length; i++) {
+                const g = grassBlades[i];
+                const gx = g.xRatio * width;
+                const gy = getMeadowY(gx) + 6;
+                const sway = Math.sin(time * 1.8 - g.xRatio * 3.5 + g.phase) * 8;
+                ctx.beginPath();
+                ctx.moveTo(gx, gy);
+                ctx.quadraticCurveTo(gx + (g.lean + sway) * 0.45, gy - g.height * 0.55, gx + g.lean + sway, gy - g.height);
+                ctx.lineWidth = g.width;
+                ctx.stroke();
+            }
+        }
+
+        function drawTulipLeaf(baseX, baseY, hLeaf, bendX, side, depthShade) {
+            ctx.save();
+            ctx.translate(baseX, baseY);
+            const tipX = side * hLeaf * 0.36 + bendX * 0.55;
+            const tipY = -hLeaf;
+            const grad = ctx.createLinearGradient(0, 0, tipX, tipY);
+            grad.addColorStop(0, currentTheme.leafDark);
+            grad.addColorStop(0.65, currentTheme.leafLight);
+            grad.addColorStop(1, currentTheme.stemLight);
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(side * hLeaf * 0.24, -hLeaf * 0.3, side * hLeaf * 0.44 + bendX * 0.35, -hLeaf * 0.68, tipX, tipY);
+            ctx.bezierCurveTo(side * hLeaf * 0.20 + bendX * 0.25, -hLeaf * 0.65, side * hLeaf * 0.05, -hLeaf * 0.28, 0, 0);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            if (depthShade > 0) {
+                ctx.fillStyle = `rgba(6, 10, 20, ${depthShade})`;
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawTulipHead(x, y, tilt, bloomScale, variant, depthShade, openFactor) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(tilt);
+
+            const h = 64 * bloomScale;
+            const w = 42 * bloomScale;
+            const spread = 1 + openFactor * 0.12;
+
+            const makeGrad = () => {
+                const g = ctx.createLinearGradient(0, 0, 0, -h);
+                g.addColorStop(0, variant.base);
+                g.addColorStop(0.55, variant.mid);
+                g.addColorStop(1, variant.tip);
+                return g;
+            };
+
+            // Back petals
+            [-1, 1].forEach((side) => {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(side * w * 0.65 * spread, -h * 0.28, side * w * 0.62 * spread, -h * 0.85, side * w * 0.24 * spread, -h * 1.03);
+                ctx.bezierCurveTo(side * w * 0.05, -h * 0.82, side * w * 0.02, -h * 0.35, 0, 0);
+                ctx.fillStyle = makeGrad();
+                ctx.fill();
+                ctx.fillStyle = 'rgba(10, 5, 18, 0.24)';
+                ctx.fill();
+            });
+
+            // Side petals
+            [-1, 1].forEach((side) => {
+                ctx.beginPath();
+                ctx.moveTo(0, 2);
+                ctx.bezierCurveTo(side * w * 1.08 * spread, -h * 0.15, side * w * 0.96 * spread, -h * 0.78, side * w * 0.42 * spread, -h * 0.96);
+                ctx.bezierCurveTo(side * w * 0.18 * spread, -h * 0.72, side * w * 0.12, -h * 0.25, 0, 2);
+                ctx.fillStyle = makeGrad();
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+                ctx.lineWidth = 0.85;
+                ctx.stroke();
+                if (depthShade > 0) {
+                    ctx.fillStyle = `rgba(8, 10, 22, ${depthShade})`;
+                    ctx.fill();
+                }
+            });
+
+            // Front central petal
+            ctx.beginPath();
+            ctx.moveTo(0, 3);
+            ctx.bezierCurveTo(-w * 0.68, -h * 0.18, -w * 0.56, -h * 0.82, 0, -h * 1.01);
+            ctx.bezierCurveTo(w * 0.56, -h * 0.82, w * 0.68, -h * 0.18, 0, 3);
+            ctx.fillStyle = makeGrad();
+            ctx.fill();
+
+            const sheen = ctx.createRadialGradient(-w * 0.12, -h * 0.52, 1, 0, -h * 0.52, w * 0.5);
+            sheen.addColorStop(0, variant.sheen);
+            sheen.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = sheen;
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.lineWidth = 0.95;
+            ctx.stroke();
+
+            if (depthShade > 0) {
+                ctx.fillStyle = `rgba(8, 10, 22, ${depthShade})`;
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function updateAndDrawTulips() {
+            const viewportScale = Math.max(0.68, Math.min(1.15, Math.min(width, height) / 760));
+            for (let i = 0; i < tulips.length; i++) {
+                const t = tulips[i];
+                if (t.growProgress < 1) t.growProgress = Math.min(1, t.growProgress + t.growSpeed);
+                const easeGrow = 1 - Math.pow(1 - t.growProgress, 3);
+
+                const wave1 = Math.sin(time * 1.35 - t.xRatio * 4.2 + t.phase * 0.35) * 24;
+                const wave2 = Math.sin(time * 2.5 - t.xRatio * 7.0 + t.phase) * 6;
+                const targetSway = (wave1 + wave2) * (0.7 + t.depth * 0.45) + t.breezeForce;
+
+                t.velocity = (t.velocity + (targetSway - t.sway) * t.stiffness) * t.damping;
+                t.sway += t.velocity;
+                t.breezeForce *= 0.91;
+
+                const baseX = t.xRatio * width;
+                const baseY = getMeadowY(baseX) + 18 + (1 - t.depth) * 10;
+                const stemHeight = Math.min(height * 0.52, height * t.heightFactor * 1.15) * viewportScale * easeGrow;
+
+                const swayX = (t.sway + t.leanBias) * viewportScale * easeGrow;
+                const bendDip = Math.min(28, (swayX * swayX) * 0.0014);
+                const tipX = baseX + swayX;
+                const tipY = baseY - stemHeight + bendDip;
+                const depthShade = Math.max(0, (0.85 - t.depth) * 0.48);
+
+                // Leaves
+                const leafH = stemHeight * 0.64;
+                drawTulipLeaf(baseX - 2, baseY - 2, leafH, swayX * 0.75, -1, depthShade);
+                drawTulipLeaf(baseX + 2, baseY - 2, leafH * 0.92, swayX * 0.75, 1, depthShade);
+                if (t.leafCount === 3) {
+                    drawTulipLeaf(baseX, baseY - 4, leafH * 0.72, swayX * 0.9, t.leafSeed > 5 ? 1 : -1, depthShade);
+                }
+
+                // Stem
+                const stemGrad = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
+                stemGrad.addColorStop(0, currentTheme.stemDark);
+                stemGrad.addColorStop(1, currentTheme.stemLight);
+                ctx.beginPath();
+                ctx.moveTo(baseX, baseY);
+                ctx.quadraticCurveTo(baseX + swayX * 0.34, baseY - stemHeight * 0.52, tipX, tipY);
+                ctx.strokeStyle = stemGrad;
+                ctx.lineWidth = Math.max(2.4, 5.8 * t.scale * viewportScale * easeGrow);
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                // Tulip Bloom
+                const headTilt = (swayX / Math.max(40, stemHeight)) * 0.68;
+                const variant = currentTheme.variants[t.colorIndex % currentTheme.variants.length];
+                const openFactor = Math.sin(time * 1.4 + t.phase) * 0.5 + 0.5;
+                drawTulipHead(tipX, tipY + 2, headTilt, t.scale * viewportScale * easeGrow, variant, depthShade, openFactor);
+            }
+        }
+
+        function updateAndDrawParticles() {
+            // Fireflies
+            for (let i = 0; i < fireflies.length; i++) {
+                const f = fireflies[i];
+                f.x += f.vx + Math.sin(time * 1.15 + f.phase) * f.driftAmp + 0.22;
+                f.y += f.vy;
+                if (f.y < -20) { fireflies[i] = createFirefly(false); continue; }
+                if (f.x < -20) f.x = width + 20;
+                if (f.x > width + 20) f.x = -20;
+
+                const pulse = 0.3 + 0.7 * Math.sin(time * f.glowSpeed * 60 + f.phase);
+                const r = f.radius * 4.5;
+                const grad = ctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, r);
+                grad.addColorStop(0, `${currentTheme.particleColor}${pulse * 0.95})`);
+                grad.addColorStop(0.4, `${currentTheme.particleColor}${pulse * 0.35})`);
+                grad.addColorStop(1, `${currentTheme.particleColor}0)`);
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            }
+
+            // Drifting Tulip Petals
+            for (let i = floatingPetals.length - 1; i >= 0; i--) {
+                const p = floatingPetals[i];
+                p.vx = p.vx * 0.985 + 0.04 + Math.sin(time * 2.4 + p.swayPhase) * 0.05;
+                p.vy = p.vy * 0.985 + 0.032;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                p.life -= 0.0055;
+                if (p.life <= 0 || p.y > height + 35) { floatingPetals.splice(i, 1); continue; }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.globalAlpha = Math.min(1, Math.max(0, p.life));
+                const g = ctx.createLinearGradient(0, 0, 0, -p.size * 1.6);
+                g.addColorStop(0, p.colorBase);
+                g.addColorStop(1, p.colorTip);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-p.size * 0.75, -p.size * 0.45, -p.size * 0.55, -p.size * 1.4, 0, -p.size * 1.6);
+                ctx.bezierCurveTo(p.size * 0.55, -p.size * 1.4, p.size * 0.75, -p.size * 0.45, 0, 0);
+                ctx.fillStyle = g;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Golden Celebration Sparkles
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const s = sparkles[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.02;
+                s.life -= s.decay;
+                if (s.life <= 0) { sparkles.splice(i, 1); continue; }
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, s.life);
+                ctx.fillStyle = '#fde68a';
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animate() {
+            time += 0.016;
+            drawSky();
+            drawBackHill();
+            updateAndDrawTulips();
+            drawFrontMeadow();
+            updateAndDrawParticles();
+            requestAnimationFrame(animate);
+        }
+
+        // Localized breeze interaction on canvas
+        function handlePointerMove(clientX) {
+            const now = performance.now();
+            if (lastPointerX !== null && now - lastPointerTime > 0) {
+                const dx = Math.max(-42, Math.min(42, clientX - lastPointerX));
+                for (let i = 0; i < tulips.length; i++) {
+                    const t = tulips[i];
+                    const dist = Math.abs(t.xRatio * width - clientX);
+                    if (dist < 240) {
+                        t.breezeForce = Math.max(-80, Math.min(80, t.breezeForce + dx * (1 - dist / 240) * 0.65));
+                    }
+                }
+            }
+            lastPointerX = clientX;
+            lastPointerTime = now;
+        }
+
+        canvas.addEventListener('mousemove', (e) => handlePointerMove(e.clientX));
+        canvas.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) handlePointerMove(e.touches[0].clientX);
+        }, { passive: true });
+        canvas.addEventListener('click', (e) => {
+            spawnPetalBurst(e.clientX, e.clientY, 12);
+            triggerWindRipple(e.clientX);
+        });
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                lastPointerX = e.touches[0].clientX;
+                spawnPetalBurst(e.touches[0].clientX, e.touches[0].clientY, 12);
+                triggerWindRipple(e.touches[0].clientX);
+            }
+        }, { passive: true });
+
+        // =========================================================================
+        // 3. INTERACTIVE BIRTHDAY LETTER MODAL
+        // =========================================================================
+        const letterModal = document.getElementById('letterModal');
+
+        function openLetter() {
+            letterModal.classList.add('open');
+        }
+
+        function closeLetter() {
+            letterModal.classList.remove('open');
+        }
+
+        document.getElementById('openLetterBtn').addEventListener('click', openLetter);
+        document.getElementById('closeLetterBtn').addEventListener('click', closeLetter);
+        document.getElementById('closeLetterBtnBottom').addEventListener('click', closeLetter);
+        letterModal.addEventListener('click', (e) => { if (e.target === letterModal) closeLetter(); });
+
+        // =========================================================================
+        // 4. WEB AUDIO API MUSIC BOX ("Happy Birthday" Chime Melody)
+        // =========================================================================
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicTimeout = null;
+        let noteIndex = 0;
+
+        // Frequencies (Hz) for gentle music box "Happy Birthday" in C major
+        const MELODY = [
+            [392.00, 0.35], [392.00, 0.20], [440.00, 0.55], [392.00, 0.55], [523.25, 0.55], [493.88, 1.05],
+            [392.00, 0.35], [392.00, 0.20], [440.00, 0.55], [392.00, 0.55], [587.33, 0.55], [523.25, 1.05],
+            [392.00, 0.35], [392.00, 0.20], [783.99, 0.55], [659.25, 0.55], [523.25, 0.55], [493.88, 0.55], [440.00, 0.90],
+            [698.46, 0.35], [698.46, 0.20], [659.25, 0.55], [523.25, 0.55], [587.33, 0.55], [523.25, 1.30]
+        ];
+
+        function playMusicBoxChime(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const overGain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.5);
+
+            overGain.gain.setValueAtTime(0.001, now);
+            overGain.gain.exponentialRampToValueAtTime(0.035, now + 0.015);
+            overGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.7);
+
+            osc.connect(gain);
+            overtone.connect(overGain);
+            gain.connect(audioCtx.destination);
+            overGain.connect(audioCtx.destination);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + 1.6);
+            overtone.stop(now + 0.8);
+        }
+
+        function scheduleNextNote() {
+            if (!isPlayingMusic) return;
+            const [freq, dur] = MELODY[noteIndex];
+            playMusicBoxChime(freq);
+            noteIndex = (noteIndex + 1) % MELODY.length;
+            musicTimeout = setTimeout(scheduleNextNote, dur * 1000);
+        }
+
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicLabel = document.getElementById('musicLabel');
+
+        musicBtn.addEventListener('click', () => {
+            if (!isPlayingMusic) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                isPlayingMusic = true;
+                noteIndex = 0;
+                musicIcon.textContent = '🔊';
+                musicLabel.textContent = 'Playing...';
+                scheduleNextNote();
+            } else {
+                isPlayingMusic = false;
+                clearTimeout(musicTimeout);
+                musicIcon.textContent = '🎵';
+                musicLabel.textContent = 'Music Box';
+            }
+        });
+
+        // =========================================================================
+        // 5. TOOLBAR CONTROLS
+        // =========================================================================
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        function setActiveTheme(key) {
+            if (!THEMES[key]) return;
+            currentThemeKey = key;
+            currentTheme = THEMES[key];
+            themeButtons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-theme') === key));
+        }
+        themeButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setActiveTheme(btn.getAttribute('data-theme'));
+                spawnPetalBurst(width * 0.5, height * 0.6, 12);
+            });
+        });
+
+        document.getElementById('plantBtn').addEventListener('click', plantNewTulip);
+        document.getElementById('celebrateBtn').addEventListener('click', launchCelebrationShower);
+
+        // =========================================================================
+        // 6. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            setActiveTheme(currentThemeKey);
+            resizeCanvas();
+            animate();
+        };
+    </script>
+</body>
+</html>
